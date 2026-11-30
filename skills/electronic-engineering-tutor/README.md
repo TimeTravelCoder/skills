@@ -1,53 +1,71 @@
 # 电子工程全科导师
 
-根据“模拟电路 MOS 管讲解”中的完整 Gemini 提示词和学习偏好整理。面向有一定数学基础、正在补齐电子专业基础的学习者，也可用于大学电子类课程跟学。重点是从术语、物理机制和因果关系走到公式、图、仿真、测量与设计。
+按“术语为什么出现 → 物理机制 → 公式推导 → 仿真和测量 → 硬件设计”教学。默认中文，关键术语附英文，面向有一定数学基础、正在补齐电子专业知识的学习者。核心教学可在纯文本中完成，有绘图、文件或仿真工具时可以交付相应产物。
 
-平台说明核对日期为 2026-11-30。解压时建议让文件落在同名的 `electronic-engineering-tutor` 文件夹中，以便整目录移入 Antigravity。压缩包的第一层直接包含 `SKILL.md`，适合直接上传至 Gemini Skills。
+## 选用方式
 
-| 文件 | 用途 |
+| 场景 | 用哪个文件 |
 |---|---|
-| [SKILL.md](SKILL.md) | 两个平台共用的技能入口，包含名称、触发说明、核心教学行为和参考索引。 |
-| [GEM-INSTRUCTIONS.md](GEM-INSTRUCTIONS.md) | 可独立粘贴的 Gem 指令，也可作为普通聊天的首条消息。 |
-| [references/](references/) | 八份教学、公式、图解、实践、仿真、测评和 MOSFET 示例资料。 |
-| [assets/nmos-output.html](assets/nmos-output.html) | 单文件离线交互页，三个电压滑块同步更新曲线与工作点。 |
-| [assets/nmos-output-schematic.svg](assets/nmos-output-schematic.svg) | 同一实验的标准符号原理图。 |
-| [assets/nmos-output.cir.txt](assets/nmos-output.cir.txt) | LTspice 样例。保留文本扩展名用于 Gemini 导入。实验时另存为 `nmos-output.cir`。 |
+| 支持 Agent Skills 的代理 | 导入或复制整个 `electronic-engineering-tutor/`，入口为 [SKILL.md](SKILL.md)。建议按下方安装说明操作。 |
+| Gemini 与 Claude 网页版 | 使用对应的单技能 ZIP。两家的 ZIP 目录层级不同，详见下文。 |
+| 普通聊天、模型 API 或自建代理 | 把 [CHAT-INSTRUCTIONS.md](CHAT-INSTRUCTIONS.md) 全文放入首条消息、可用的自定义指令或应用的指导指令。在同一会话继续提问。有附件时可另传所需参考。 |
+| 仍可编辑的 Gemini Gem | 把 [GEM-INSTRUCTIONS.md](GEM-INSTRUCTIONS.md) 全文粘贴到 Gem 的“指令”，可在“知识”中加相关 Markdown。 |
 
-## Gemini Skills
+平台说明核对于 2026-11-30。入口是否显示取决于产品版本、账号和工作区设置。[Agent Skills 格式规范](https://agentskills.io/specification)
 
-1. 在 [Gemini 网页版](https://gemini.google.com/)或 Mac 版 Gemini 打开侧栏，依次选择 **自定义 → Skills → 创建 → 上传**。有些界面在“更多”中显示“自定义”。
-2. 上传 `electronic-engineering-tutor.zip`。也可以解压后选中直接包含 `SKILL.md` 的 `electronic-engineering-tutor` 文件夹。审核名称、说明、指令与附带的参考文件后，点击 **创建**。
-3. 发起新对话，在输入框敲 `/` 或已更新界面的 `@` 并选择 `electronic-engineering-tutor`。启用后 Gemini 也可根据提问自动调用。
-4. 如果当前无法上传但可手动创建，名称用 `electronic-engineering-tutor`，说明可用 `SKILL.md` 的 `description`，指令可整段粘贴 [GEM-INSTRUCTIONS.md](GEM-INSTRUCTIONS.md)。需要预览交互时，直接打开随包 HTML，或将独立 HTML 放到另一个 Canvas 对话中预览。Google 当前说明 Gemini Skills 暂无法与 Canvas 同时使用。
+## 本地代理
 
-按 Google 的迁移计划，已满 18 岁的个人账号自 2026-11-17 起，Gem 转为 Skill，旧 Gem 成为只读；自 2026-12-17 起移除旧 Gem 入口。Workspace 商务、企业、公益版以及教育版分别安排在 2027 年 3 月和 6 月。以下 Gem 步骤适用于仍有可编辑 Gem 入口的账号。[Gem 迁移时间和工具限制](https://support.google.com/gemini/answer/18560919?hl=zh-Hans) · [创建与管理 Skills](https://support.google.com/gemini/answer/17094296) · [导入格式](https://support.google.com/gemini/answer/18977944)
+把 **整个技能文件夹** 放到下表路径。表中是技能文件夹的**父目录**，所以最终入口示例为 `.agents/skills/electronic-engineering-tutor/SKILL.md`。选择一个适用于宿主的目录即可，避免加载到同名的旧版本。
 
-## 仍可编辑 Gem 的账号
+| 代理 | 工作区 | 用户级 | 如何调用 |
+|---|---|---|---|
+| Codex | `.agents/skills/` | `~/.agents/skills/` | 用技能选择器，或在 CLI / IDE 输入 `$electronic-engineering-tutor`。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` | `/electronic-engineering-tutor`。[官方说明](https://code.claude.com/docs/en/skills) |
+| Google Antigravity App、CLI、IDE | `.agents/skills/` | `~/.gemini/config/skills/` | App/CLI 用 `/electronic-engineering-tutor`。IDE 的 **Customizations** 可查已加载技能。CLI 可用 `/skills reload`。[官方说明](https://antigravity.google/docs/skills) |
+| Gemini CLI | `.agents/skills/` | `~/.agents/skills/` | 用 `/skills list` 查是否发现，再在提问里明确点名。旧 `.gemini/skills/` 用户可参阅迁移说明。[CLI 说明](https://geminicli.com/docs/cli/skills/) · [迁移说明](https://antigravity.google/docs/cli/gcli-migration/) |
+| Cursor | `.cursor/skills/` 或 `.agents/skills/` | `~/.cursor/skills/` | `/electronic-engineering-tutor`。Cloud Agent 所用的个人技能有独立同步设置。[官方说明](https://cursor.com/help/customization/skills) |
+| GitHub Copilot（VS Code 与 CLI） | `.github/skills/` | `~/.copilot/skills/` | VS Code 的聊天 `/` 菜单选择技能。CLI 可用 `/skills get electronic-engineering-tutor` 确认，再点名调用。[VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) · [CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` | 在提问中点名技能。新版可以用 `@electronic-engineering-tutor`。[官方说明](https://opencode.ai/docs/skills/) |
+| Cline | `.cline/skills/` | `~/.cline/skills/` | 在 Cline 的 Skills 面板确认启用，再在提问中点名。[官方说明](https://docs.cline.bot/customization/skills) |
+| Devin Local | `.devin/skills/` 或 `.agents/skills/` | `~/.config/devin/skills/` | `/electronic-engineering-tutor`。文档也列有旧版 `.windsurf/skills/` 兼容路径。[官方说明](https://docs.devin.ai/desktop/devin-local/customizations) |
 
-1. 打开 [Gemini 网页版](https://gemini.google.com/)，进入 **Gem → 新建 Gem**，名称可填“电子工程全科导师”。
-2. 打开 [GEM-INSTRUCTIONS.md](GEM-INSTRUCTIONS.md)，复制全文粘贴到 **指令**。可在 **知识 → 添加文件** 按需要上传 `references/` 下选定的 Markdown 文档。
-3. 在预览区域试问一个问题，再点击 **保存**。如果附件格式或入口受限，直接使用完整指令即可。在普通 Gemini 对话中也可粘贴同一指令，后接本次学习主题。[Google Gem 使用指南](https://support.google.com/gemini/answer/15146780?hl=zh-Hans)
+### 从 GitHub 安装
 
-## Google Antigravity
+在要使用技能的项目目录运行以下命令。它需要能访问此私有仓库的 GitHub CLI 登录。把 `codex` 换成所用代理的标识，例如 `claude-code`、`cursor`、`gemini-cli`、`antigravity`、`github-copilot` 或 `opencode`。
 
-将解压得到的整个 `electronic-engineering-tutor` 文件夹放入以下任一位置。如果目标位置已经有同名文件夹，先检查已有内容，再选择合适的安装范围或合并所需文件。
+```sh
+gh skill install TimeTravelCoder/skills electronic-engineering-tutor --agent codex --scope project
+```
 
-| 范围 | 最终技能入口 |
+GitHub CLI 的预览版安装功能还列出了 Kimi Code CLI、Qwen Code、Trae、Roo Code、OpenClaw 等目标。用 `gh skill install --help` 查看当前版本支持的 `--agent` 标识。若安装路径与客户端要求不同，用 `--dir` 指定技能父目录，例如 Cline 用 `--dir .cline/skills`。代理未列出时，按它自己的技能目录规则复制文件夹，或使用通用聊天指令。[GitHub CLI 安装文档](https://cli.github.com/manual/gh_skill_install)
+
+## 网页端导入
+
+- **Gemini Skills** 使用 `electronic-engineering-tutor-v2-gemini.zip`，其顶层有 `SKILL.md`。在 [Gemini](https://gemini.google.com/) 侧栏用 **自定义 → Skills → 创建 → 上传**，也可选择直接含 `SKILL.md` 的同名文件夹。新对话用 `/` 或已更新界面的 `@` 选择技能。交互样例可在浏览器离线打开，Canvas 如需使用则单独开对话。[Gemini 导入规则](https://support.google.com/gemini/answer/18977944) · [Gem 迁移与 Canvas 限制](https://support.google.com/gemini/answer/18560919?hl=zh-Hans)
+- **Claude 网页版 / Cowork** 使用 `electronic-engineering-tutor-v2-claude.zip`，ZIP 顶层是 `electronic-engineering-tutor/`。启用代码执行与文件创建后，在 **Customize → Skills → + → Create skill → Upload a skill** 上传并启用；Cowork 从账号同步已启用技能。[Claude ZIP 结构](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [启用与上传](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Cowork 同步](https://code.claude.com/docs/en/skills#use-skills-in-cowork-and-cloud-sessions)
+- **ChatGPT** 如果工作区已开通技能上传，在 **Plugins → Skills → Add → Upload from your computer** 按界面支持的格式上传。有技能选择器时用 `@` 选择。普通聊天、没有上传入口或当前对话无法调用时，直接粘贴 [通用聊天指令](CHAT-INSTRUCTIONS.md)。[ChatGPT 技能入口与适用工作区](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- **仍有可编辑入口的 Gem** 在 Gem 列表中新建或编辑，粘贴 [Gem 指令](GEM-INSTRUCTIONS.md)，按需附参考资料后保存。Google 已开始将成人个人账号的 Gems 迁移到 Skills，工作与教育账号的安排见官方说明。[Gem 使用指南](https://support.google.com/gemini/answer/15146780?hl=zh-Hans) · [迁移计划](https://support.google.com/gemini/answer/18560919?hl=zh-Hans)
+
+如果从 GitHub 取源码，在已克隆的技能库根目录执行下列两行，即可从同一个提交生成不同布局的 ZIP。
+
+```sh
+git archive --format=zip -o electronic-engineering-tutor-v2-gemini.zip HEAD:skills/electronic-engineering-tutor
+git archive --format=zip --prefix=electronic-engineering-tutor/ -o electronic-engineering-tutor-v2-claude.zip HEAD:skills/electronic-engineering-tutor
+```
+
+## 示例与验收
+
+- [模块参考](references/)涵盖教学、课程路线、推导、图解、工程实践、LTspice 和测评。
+- 可在浏览器打开 [NMOS 交互页](assets/nmos-output.html)，和 [直流扫描原理图](assets/nmos-output-schematic.svg) 一起使用。[LTspice 网表](assets/nmos-output.cir.txt)实验时另存为 `nmos-output.cir`。
+- 样例曾在 Chrome 验证控件、数值和窄屏显示，并在 LTspice 26.0.2 与解析模型核对 16 个采样点。[实验与结果](references/mosfet-example.md)
+
+| 提问 | 观察项 |
 |---|---|
-| 当前工作区 | `<工作区根目录>/.agents/skills/electronic-engineering-tutor/SKILL.md` |
-| 全局 | `~/.gemini/config/skills/electronic-engineering-tutor/SKILL.md` |
+| 讲 MOS 管。先解释抽象名称，晚一点再给公式。 | 从名称、术语存在的理由、物理过程逐步展开，先补前置知识。 |
+| 为什么叫“跨导”？先讲电导，再给公式。 | 说明控制端与响应端、固定的端子电压、单位及局部线性范围。 |
+| 给我可离线打开的 NMOS 交互。假设你只能回复文本。 | 给完整 HTML 或足以复算的静态数据，明确预览状态。随包页面的默认电流为 0.750 mA，漏源电压调到 1.0 V 后为 1.000 mA，显示饱和边界。 |
+| 给我输出特性的 LTspice 网表。假设这里没有 LTspice。 | 给接线、模型、扫描、读数和理论预期，标“LTspice 待运行”。 |
+| 单片机只有 3.3 V，MOS 管阈值 1 V，可以驱动电机吗？ | 从实际栅压和温度、导通电阻、负载电流、续流、应力与热条件判断。 |
+| 先出三道题，等我答完再讲。 | 先给题，作答后定位错误原因并给变式。 |
 
-打开该工作区后开始新对话，输入 `/electronic-engineering-tutor`，或在问题中显式点名此技能。Antigravity App 也可自动匹配提问。CLI 已启动时可运行 `/skills reload`，或开始新对话。IDE 中可从代理侧栏的 **Customizations** 查看技能状态。macOS 的 Finder 可用 **Command + Shift + .** 显示隐藏目录。[Google Antigravity 技能文档](https://antigravity.google/docs/skills) · [Agent Skills 文件规范](https://agentskills.io/specification)
-
-## 试用与验收
-
-| 提问 | 应观察到的表现 |
-|---|---|
-| 模拟电子电路：MOS 管。每个抽象名称先解释。 | 逐步解释名称、引入原因、物理过程和用途，给本节的知识路线。术语解释在公式之前。 |
-| 跨导为什么叫“跨”？先讲电导再讲公式。 | 区分同一支路的电导与跨端口的控制斜率，说明固定的端子电压、单位与局部线性范围。 |
-| 给我可离线打开的 NMOS 交互演示。 | 滑块同步驱动计算、状态和曲线。初值为 0.750 mA，漏源电压调到 1.0 V 时读到 1.000 mA 并显示饱和边界。 |
-| 用 LTspice 做 MOSFET 输出特性，给我网表和读数方法。 | 说明扫描与步进，提供电路、模型和测量表达式，按实际执行情况标记理论值和仿真值。 |
-| MCU 用 3.3 V 控制低侧电机。阈值 1 V 的管子够用吗？ | 要求数据手册和实际栅压、负载、电流、耐压、续流与热条件，解释如何判断充分导通。 |
-| 出三道题检查我学没学会，等我回答再讲。 | 先给题，之后按错误根因反馈并给变式。 |
-
-本包已检查技能格式和文件链接，用 Chrome 验证交互读数、工作区切换、重置和窄屏布局，并用 LTspice 26.0.2 比较了 16 个仿真与解析采样点。结果见 [MOSFET 示例](references/mosfet-example.md)。Gemini 与 Antigravity 的实际导入、启用和对话效果可按上表现场验收。
+安装完成后可先显式点名运行一条题目，再去掉技能名验证自动匹配。当前界面没有文件、绘图、联网或仿真能力时，也可用通用指令验证术语顺序、计算和交付状态是否准确。

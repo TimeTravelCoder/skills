@@ -7,7 +7,7 @@
 | 场景 | 用哪个文件 |
 |---|---|
 | 支持 Agent Skills 的代理 | 导入或复制整个 `electronic-engineering-tutor/`，入口为 [SKILL.md](SKILL.md)。建议按下方安装说明操作。 |
-| Gemini 与 Claude 网页版 | 使用对应的单技能 ZIP。两家的 ZIP 目录层级不同，详见下文。 |
+| WorkBuddy 桌面版、Gemini 与 Claude 网页版 | 上传对应的单技能 ZIP，详见下文。 |
 | 普通聊天、模型 API 或自建代理 | 把 [CHAT-INSTRUCTIONS.md](CHAT-INSTRUCTIONS.md) 全文放入首条消息、可用的自定义指令或应用的指导指令。在同一会话继续提问。有附件时可另传所需参考。 |
 | 仍可编辑的 Gemini Gem | 把 [GEM-INSTRUCTIONS.md](GEM-INSTRUCTIONS.md) 全文粘贴到 Gem 的“指令”，可在“知识”中加相关 Markdown。 |
 
@@ -31,7 +31,7 @@
 
 ### 从 GitHub 安装
 
-在要使用技能的项目目录运行以下命令。它需要能访问此私有仓库的 GitHub CLI 登录。把 `codex` 换成所用代理的标识，例如 `claude-code`、`cursor`、`gemini-cli`、`antigravity`、`github-copilot` 或 `opencode`。
+在要使用技能的项目目录运行以下命令。需要支持 `gh skill` 的 GitHub CLI。如果工具提示登录，先运行 `gh auth login`。把 `codex` 换成所用代理的标识，例如 `claude-code`、`cursor`、`gemini-cli`、`antigravity`、`github-copilot` 或 `opencode`。
 
 ```sh
 gh skill install TimeTravelCoder/skills electronic-engineering-tutor --agent codex --scope project
@@ -39,8 +39,9 @@ gh skill install TimeTravelCoder/skills electronic-engineering-tutor --agent cod
 
 GitHub CLI 的预览版安装功能还列出了 Kimi Code CLI、Qwen Code、Trae、Roo Code、OpenClaw 等目标。用 `gh skill install --help` 查看当前版本支持的 `--agent` 标识。若安装路径与客户端要求不同，用 `--dir` 指定技能父目录，例如 Cline 用 `--dir .cline/skills`。代理未列出时，按它自己的技能目录规则复制文件夹，或使用通用聊天指令。[GitHub CLI 安装文档](https://cli.github.com/manual/gh_skill_install)
 
-## 网页端导入
+## 应用内导入
 
+- **腾讯 WorkBuddy 桌面版** 使用下方命令生成的 `electronic-engineering-tutor-v2-gemini.zip`，其顶层直接包含 `SKILL.md`。依次打开 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，上传 ZIP，在“已安装”确认启用。新对话可说“用电子工程全科导师讲 MOS 管，先解释术语”。[WorkBuddy 官方上传说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market#上传技能)
 - **Gemini Skills** 使用 `electronic-engineering-tutor-v2-gemini.zip`，其顶层有 `SKILL.md`。在 [Gemini](https://gemini.google.com/) 侧栏用 **自定义 → Skills → 创建 → 上传**，也可选择直接含 `SKILL.md` 的同名文件夹。新对话用 `/` 或已更新界面的 `@` 选择技能。交互样例可在浏览器离线打开，Canvas 如需使用则单独开对话。[Gemini 导入规则](https://support.google.com/gemini/answer/18977944) · [Gem 迁移与 Canvas 限制](https://support.google.com/gemini/answer/18560919?hl=zh-Hans)
 - **Claude 网页版 / Cowork** 使用 `electronic-engineering-tutor-v2-claude.zip`，ZIP 顶层是 `electronic-engineering-tutor/`。启用代码执行与文件创建后，在 **Customize → Skills → + → Create skill → Upload a skill** 上传并启用；Cowork 从账号同步已启用技能。[Claude ZIP 结构](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [启用与上传](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Cowork 同步](https://code.claude.com/docs/en/skills#use-skills-in-cowork-and-cloud-sessions)
 - **ChatGPT** 如果工作区已开通技能上传，在 **Plugins → Skills → Add → Upload from your computer** 按界面支持的格式上传。有技能选择器时用 `@` 选择。普通聊天、没有上传入口或当前对话无法调用时，直接粘贴 [通用聊天指令](CHAT-INSTRUCTIONS.md)。[ChatGPT 技能入口与适用工作区](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)

@@ -8,4 +8,43 @@
 | --- | --- | --- |
 | 电子工程全科导师 | 用中文讲清术语、物理机制和公式，配合电路图、LTspice 实验与硬件项目 | [各平台安装指南](skills/electronic-engineering-tutor/README.md) · [通用聊天指令](skills/electronic-engineering-tutor/CHAT-INSTRUCTIONS.md) · [SKILL.md](skills/electronic-engineering-tutor/SKILL.md) |
 
-支持 Agent Skills 的代理可按各技能的说明安装同一源码。普通 AI 聊天可直接使用技能附带的聊天指令。新增技能时，创建独立目录并在上方添加入口。
+## 安装电子工程全科导师
+
+### Codex、Claude Code、Cursor、Antigravity、Copilot 等代理
+
+在你要使用技能的项目目录里运行以下命令。需要支持 `gh skill` 的 GitHub CLI。下面以 Codex 为例。
+
+```sh
+gh skill install TimeTravelCoder/skills electronic-engineering-tutor --agent codex --scope project
+```
+
+| 目标代理 | `--agent` 的值 |
+| --- | --- |
+| Codex | `codex` |
+| Claude Code | `claude-code` |
+| Cursor | `cursor` |
+| Google Antigravity | `antigravity` |
+| GitHub Copilot | `github-copilot` |
+| Gemini CLI | `gemini-cli` |
+| OpenCode | `opencode` |
+
+使用 `--scope user` 可安装给当前系统用户的所有项目。也可手动复制完整的 `skills/electronic-engineering-tutor/` 文件夹。各代理的目录和调用方式见[详细安装指南](skills/electronic-engineering-tutor/README.md)。
+
+### WorkBuddy、Gemini 网页版和 Claude 网页版
+
+如果手头已有对应 ZIP，可以直接上传。也可以用 Git 生成两个上传包。
+
+```sh
+git clone https://github.com/TimeTravelCoder/skills.git
+cd skills
+git archive --format=zip -o electronic-engineering-tutor.zip HEAD:skills/electronic-engineering-tutor
+git archive --format=zip --prefix=electronic-engineering-tutor/ -o electronic-engineering-tutor-claude.zip HEAD:skills/electronic-engineering-tutor
+```
+
+| 平台 | 上传入口与文件 |
+| --- | --- |
+| WorkBuddy 桌面版 | **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选 `electronic-engineering-tutor.zip`。 |
+| Gemini 网页版 | **自定义 → Skills → 创建 → 上传**，选 `electronic-engineering-tutor.zip`。 |
+| Claude 网页版 | **Customize → Skills → Create skill → Upload a skill**，选 `electronic-engineering-tutor-claude.zip`。 |
+
+普通 AI 聊天可直接粘贴[通用聊天指令](skills/electronic-engineering-tutor/CHAT-INSTRUCTIONS.md)，然后输入学习主题。

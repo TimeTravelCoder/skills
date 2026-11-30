@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一阶 RC 低通 · 交互实验</title>
+<style>
+  :root {color-scheme: light; --ink:#152e3a; --muted:#4b616b; --line:#d2dde4; --accent:#006a64; --marker:#9c4a1e}
+  * {box-sizing:border-box}
+  body {margin:0;background:#f4f8fa;color:var(--ink);font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+  main {max-width:1130px;margin:auto;padding:clamp(16px,4vw,44px)}
+  h1 {font-size:clamp(1.7rem,4vw,2.55rem);line-height:1.15;margin:0 0 10px}
+  h2 {font-size:1.03rem;margin:0 0 10px}
+  p {margin:0;color:var(--muted)}
+  .panel,figure {background:white;border:1px solid var(--line);border-radius:12px}
+  .panel {margin:22px 0 16px;padding:16px;display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center}
+  label {font-weight:650}
+  output {float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+  input {width:100%;margin:10px 0 0;accent-color:var(--accent)}
+  button {min-height:38px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:#f5f9fa;color:var(--ink);font:inherit;cursor:pointer}
+  :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+  .plots {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  figure {padding:16px;margin:0;min-width:0}
+  figcaption {font-size:.91rem;color:var(--muted)}
+  svg {display:block;width:100%;height:auto;font-family:inherit}
+  .axis {stroke:#70858d;stroke-width:1.4}
+  .grid {stroke:#e1e9ed;stroke-width:1}
+  .trace {stroke:var(--accent);stroke-width:3;fill:none;stroke-linejoin:round}
+  .guide {stroke:var(--marker);stroke-width:1.4;stroke-dasharray:5 4}
+  .point {fill:var(--marker)}
+  svg text {fill:var(--ink);font-size:13.5px}
+  .metrics {margin:0 0 14px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .metrics strong {color:var(--accent)}
+  @media(max-width:700px) {.plots{grid-template-columns:1fr}}
+  @media(max-width:500px) {.panel{grid-template-columns:1fr}button{justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+  <h1>一阶 RC 低通</h1>
+  <p>改变电阻或电容，观察同一时间常数怎样同时决定充电速度和截止频率。模型使用理想电压源、初始未充电的电容与无负载输出。</p>
+  <section class="panel" aria-label="电路参数">
+    <div>
+      <label for="resistance">电阻 R（kΩ）</label><output id="resistance-value" for="resistance">1</output>
+      <input id="resistance" type="range" min="0.5" max="10" step="0.5" value="1">
+    </div>
+    <div>
+      <label for="capacitance">电容 C（nF）</label><output id="capacitance-value" for="capacitance">100</output>
+      <input id="capacitance" type="range" min="20" max="500" step="10" value="100">
+    </div>
+    <button type="button" id="reset">恢复默认</button>
+  </section>
+  <p class="metrics" aria-live="polite">τ = RC = <strong id="tau">100</strong> µs · f<sub>c</sub> = 1/(2πRC) = <strong id="cutoff">1591.55</strong> Hz</p>
+  <div class="plots">
+    <figure>
+      <h2>阶跃响应 · 输入从 0 V 跳到 1 V</h2>
+      <svg id="step-plot" viewBox="0 0 470 248" role="img" aria-label="随时间上升的 RC 输出电压">
+        <g class="grid"><path d="M60 39H440 M60 116H440"/></g>
+        <path class="axis" fill="none" d="M60 39V194H440"/>
+        <text x="60" y="22">输出电压（V）</text>
+        <text x="50" y="44" text-anchor="end">1.0</text>
+        <text x="50" y="121" text-anchor="end">0.5</text>
+        <text x="50" y="199" text-anchor="end">0</text>
+        <text x="60" y="216" text-anchor="middle">0</text>
+        <text id="time-mid" x="250" y="216" text-anchor="middle"></text>
+        <text id="time-max" x="440" y="216" text-anchor="middle"></text>
+        <text x="250" y="242" text-anchor="middle">时间（ms）</text>
+        <path id="step-curve" class="trace"/>
+        <line id="time-guide" class="guide"/>
+        <circle id="time-point" class="point" r="4.3"/>
+      </svg>
+      <figcaption>记录窗随 τ 缩放。橙点是 t = τ，输出约为 0.632 V。</figcaption>
+    </figure>
+    <figure>
+      <h2>幅频响应 · 正弦稳态</h2>
+      <svg id="bode-plot" viewBox="0 0 470 248" role="img" aria-label="随频率下降的 RC 输出增益">
+        <g class="grid"><path d="M60 39H440 M60 113H440 M60 187H440 M250 39V194"/></g>
+        <path class="axis" fill="none" d="M60 39V194H440"/>
+        <text x="60" y="22">增益（dB）</text>
+        <text x="50" y="44" text-anchor="end">0</text>
+        <text x="50" y="118" text-anchor="end">−20</text>
+        <text x="50" y="192" text-anchor="end">−40</text>
+        <text id="frequency-min" x="60" y="216" text-anchor="middle"></text>
+        <text id="frequency-mid" x="250" y="216" text-anchor="middle"></text>
+        <text id="frequency-max" x="440" y="216" text-anchor="middle"></text>
+        <text x="250" y="242" text-anchor="middle">频率（Hz，对数）</text>
+        <path id="bode-curve" class="trace"/>
+        <line id="frequency-guide" class="guide"/>
+        <circle id="frequency-point" class="point" r="4.3"/>
+      </svg>
+      <figcaption>频率窗随 f<sub>c</sub> 缩放。橙点是 −3.01 dB 的截止位置。</figcaption>
+    </figure>
+  </div>
+  <noscript><p>需要启用 JavaScript 来更新图形。默认 τ = 100 µs，f<sub>c</sub> ≈ 1591.55 Hz。</p></noscript>
+</main>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const resistance = byId("resistance");
+  const capacitance = byId("capacitance");
+  const x0 = 60;
+  const x1 = 440;
+  const y0 = 39;
+  const y1 = 194;
+  const format = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 3});
+  const scale = (fraction, start, end) => start + fraction * (end - start);
+
+  function stepVoltage(time, tau) {
+    return -Math.expm1(-time / tau);
+  }
+
+  function bodeDb(frequency, cutoff) {
+    return -10 * Math.log10(1 + (frequency / cutoff) ** 2);
+  }
+
+  function curve(valueAt, yValue) {
+    return Array.from({length: 161}, (_, index) => {
+      const fraction = index / 160;
+      const x = scale(fraction, x0, x1);
+      const y = yValue(valueAt(fraction));
+      return (index === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+    }).join(" ");
+  }
+
+  function placeMarker(prefix, x, y) {
+    const point = byId(prefix + "-point");
+    const guide = byId(prefix + "-guide");
+    point.setAttribute("cx", x);
+    point.setAttribute("cy", y);
+    guide.setAttribute("x1", x);
+    guide.setAttribute("x2", x);
+    guide.setAttribute("y1", y);
+    guide.setAttribute("y2", y1);
+  }
+
+  function update() {
+    const r = Number(resistance.value);
+    const c = Number(capacitance.value);
+    const tau = r * c * 1e-6;
+    const cutoff = 1 / (2 * Math.PI * tau);
+
+    byId("resistance-value").textContent = format.format(r);
+    byId("capacitance-value").textContent = format.format(c);
+    byId("tau").textContent = format.format(tau * 1e6);
+    byId("cutoff").textContent = cutoff.toFixed(2);
+
+    const stepY = (volts) => scale(volts, y1, y0);
+    const bodeY = (db) => scale(-db / 42, y0, y1);
+    const stepPath = curve((p) => stepVoltage(5 * tau * p, tau), stepY);
+    const bodePath = curve((p) => bodeDb(cutoff * 10 ** (4 * p - 2), cutoff), bodeY);
+    byId("step-curve").setAttribute("d", stepPath);
+    byId("bode-curve").setAttribute("d", bodePath);
+    byId("time-mid").textContent = format.format(2500 * tau);
+    byId("time-max").textContent = format.format(5000 * tau);
+    byId("frequency-min").textContent = format.format(cutoff / 100);
+    byId("frequency-mid").textContent = format.format(cutoff);
+    byId("frequency-max").textContent = format.format(cutoff * 100);
+    placeMarker("time", scale(0.2, x0, x1), stepY(stepVoltage(tau, tau)));
+    placeMarker("frequency", scale(0.5, x0, x1), bodeY(bodeDb(cutoff, cutoff)));
+    byId("step-plot").setAttribute("aria-label", "阶跃响应，记录时长 " + format.format(5000 * tau) + " 毫秒");
+    byId("bode-plot").setAttribute("aria-label", "幅频响应，截止频率 " + cutoff.toFixed(2) + " 赫兹");
+  }
+
+  resistance.addEventListener("input", update);
+  capacitance.addEventListener("input", update);
+  byId("reset").addEventListener("click", () => {
+    resistance.value = "1";
+    capacitance.value = "100";
+    update();
+  });
+  update();
+</script>
+</body>
+</html>

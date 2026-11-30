@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-labelledby="title description">
+  <title id="title">一阶 RC 低通电路原理图</title>
+  <desc id="description">理想电压源 V1 接输入节点。R1 串联到输出节点。C1 从输出接参考地。电流从输入经 R1 流向输出，再向下流经 C1。输出电压相对地为正极性。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#006a64"/>
+    </marker>
+  </defs>
+  <rect width="760" height="410" fill="#f5f9fc"/>
+  <g font-family="system-ui, PingFang SC, Noto Sans CJK SC, sans-serif">
+    <text x="40" y="56" font-size="28" font-weight="700" fill="#132935">一阶 RC 低通</text>
+    <text x="40" y="82" font-size="15" fill="#345464">理想电压源 · 输出无外接负载</text>
+    <rect x="40" y="104" width="680" height="270" rx="14" fill="#fff" stroke="#c5d2db"/>
+    <g transform="translate(33,15)" fill="none" stroke="#152c38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M95 200V160H228 M326 160H629 M422 160V225 M397 225H447 M397 239H447 M422 239V296H95V258 M259 296V316"/>
+      <rect x="228" y="150" width="98" height="20"/>
+      <circle cx="95" cy="229" r="29"/>
+      <path d="M88 220H102 M95 213V227 M88 241H102 M244 316H274 M250 323H268 M255 330H263"/>
+      <g fill="#152c38" stroke="none">
+        <circle cx="156" cy="160" r="4.4"/>
+        <circle cx="422" cy="160" r="4.4"/>
+        <circle cx="259" cy="296" r="4.4"/>
+      </g>
+      <circle cx="634" cy="160" r="5" fill="#fff"/>
+      <g stroke="#006a64" stroke-width="2.2" marker-end="url(#arrow)">
+        <path d="M348 143H399"/>
+        <path d="M466 194V218"/>
+      </g>
+    </g>
+    <g fill="#152c38" font-size="17">
+      <text x="159" y="146">in · vᵢ</text>
+      <text x="268" y="151">R1 · 1 kΩ</text>
+      <text x="77" y="251">V1</text>
+      <text x="495" y="257">C1 · 100 nF</text>
+      <text x="605" y="150">out · vₒ</text>
+      <text x="600" y="199">+</text>
+      <text x="604" y="305">−</text>
+      <text x="311" y="345" font-size="15">0 · 参考地</text>
+    </g>
+    <g fill="#006a64" font-size="16">
+      <text x="399" y="149">i</text>
+      <text x="507" y="219">i</text>
+    </g>
+  </g>
+</svg>

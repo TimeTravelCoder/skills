@@ -1,0 +1,9 @@
+Long-channel NMOS example, VGS=2 V, VTH=1 V, source and bulk at node 0
+VG g 0 DC 2
+VD d 0 DC 0
+M1 d g 0 0 EDU_NMOS W=10u L=1u
+.model EDU_NMOS NMOS (LEVEL=1 VTO=1 KP=100u LAMBDA=0)
+.dc VD 0 2 0.01
+.meas dc id_linear FIND I(VD) AT=0.2
+.meas dc id_sat FIND I(VD) AT=1.5
+.end

@@ -14,6 +14,14 @@
 
 通用指令可独立使用，也可与知识附件搭配。原生 Agent 入口用开放格式，并在当前环境能访问时补充图、网表、脚本和课件。实际工具与权限由所用平台提供。
 
+## 安装与首次使用
+
+支持 Agent Skills 的客户端可在目标项目用 `gh skill install TimeTravelCoder/skills digital-electronics-tutor --agent codex --scope project` 安装。示例以 Codex 为目标。也可按客户端文档手动放置整个技能文件夹。
+
+需要应用内导入时，选择仓库中对应平台的 ZIP。普通聊天可直接复制[通用指令](portable/TUTOR-PROMPT.md)，再发学习主题。 [仓库安装与使用说明](https://github.com/TimeTravelCoder/skills/blob/main/docs/INSTALLATION.md) · [可复制的安装与更新话术](https://github.com/TimeTravelCoder/skills/blob/main/docs/INSTALL-PROMPTS.md)
+
+开启新对话后，点名 `digital-electronics-tutor`，问「从 MOS 开关讲 CMOS 与非门，先解释术语，再核对串并联和四行真值表」。预期是 PMOS 并联、NMOS 串联，按 00、01、10、11 排列的输出为 1、1、1、0。
+
 ## 本地实验和检查
 
 在解压后的技能目录运行，需 Python 3.9+。Windows 可用 `py -3` 替换 `python3`。测试交互逻辑还可选用 Node.js 18+。

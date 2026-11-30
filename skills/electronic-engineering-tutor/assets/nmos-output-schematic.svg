@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="title desc">
+  <title id="title">NMOS 输出特性直流扫描原理图</title>
+  <desc id="desc">栅极和漏极分别接两个直流源 Vgate 和 Vdrain 的正端。源端、体端及两个电源的负端均接节点 0。参考漏极电流方向从漏端流入器件。</desc>
+  <defs>
+    <marker id="current-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#12655d"/>
+    </marker>
+  </defs>
+  <rect width="760" height="370" rx="14" fill="#f7faf9"/>
+  <g fill="#152c30" font-family="system-ui, sans-serif">
+    <text x="34" y="39" font-size="23" font-weight="700">NMOS 输出特性 · 直流扫描电路</text>
+    <text x="34" y="66" font-size="15">Vgate 步进，Vdrain 扫描。源端和体端接参考地。</text>
+  </g>
+
+  <g fill="none" stroke="#152c30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vgate and its wire to G -->
+    <path d="M160 170V130H306V161H345M160 224V281H606"/>
+    <circle cx="160" cy="197" r="27"/>
+    <path d="M153 187H167M160 180V194M153 209H167"/>
+
+    <!-- Vdrain and its wire to D -->
+    <path d="M606 170V102H397V135H371M606 224V281"/>
+    <circle cx="606" cy="197" r="27"/>
+    <path d="M599 187H613M606 180V194M599 209H613"/>
+
+    <!-- Four-terminal enhancement MOS symbol. Body arrow points into the channel. -->
+    <path d="M345 132V190M371 128V142M371 154V168M371 180V194"/>
+    <path d="M371 161H449V281M382 156L373 161L382 166"/>
+    <path d="M371 187H397V281M397 281V305M382 305H412M387 312H407M392 319H402"/>
+  </g>
+
+  <g fill="#152c30">
+    <circle cx="397" cy="281" r="4"/>
+    <circle cx="449" cy="281" r="4"/>
+  </g>
+  <path d="M419 109V136" fill="none" stroke="#12655d" stroke-width="2.4" marker-end="url(#current-arrow)"/>
+
+  <g fill="#152c30" font-family="system-ui, sans-serif" font-size="16">
+    <text x="74" y="188">Vgate</text><text x="74" y="210">步进源</text>
+    <text x="646" y="188">Vdrain</text><text x="646" y="210">扫描源</text>
+    <text x="267" y="119">g · G</text>
+    <text x="379" y="95">d · D</text>
+    <text x="369" y="215">S</text>
+    <text x="455" y="179">B</text>
+    <text x="463" y="205" font-weight="700">M1</text>
+    <text x="463" y="226" font-size="14">W = L = 100 μm</text>
+    <text x="431" y="119" fill="#12655d">I<tspan baseline-shift="sub" font-size="11">D</tspan></text>
+    <text x="415" y="317">节点 0</text>
+  </g>
+  <text x="34" y="347" fill="#314950" font-family="system-ui, sans-serif" font-size="14">栅源与漏源电压都以节点 0 为参考。两个电源符号上的正负号给出各自的电压极性。</text>
+</svg>

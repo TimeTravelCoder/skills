@@ -1,0 +1,14 @@
+NMOS output curves: ideal long-channel Level 1 teaching model
+Vgate g 0 {VgateBias}
+Vdrain d 0 0
+M1 d g 0 0 TeachNMOS W=100u L=100u
+.model TeachNMOS NMOS (LEVEL=1 VTO=1.5 KP=0.002 LAMBDA=0 GAMMA=0)
+.temp 27
+.options TNOM=27
+.step param VgateBias list 1 2 2.5 3.5
+.dc Vdrain 0 6 0.01
+.meas DC ID_AT_0P5 FIND -I(Vdrain) AT=0.5
+.meas DC ID_AT_1P0 FIND -I(Vdrain) AT=1
+.meas DC ID_AT_2P0 FIND -I(Vdrain) AT=2
+.meas DC ID_AT_4P0 FIND -I(Vdrain) AT=4
+.end

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMOS 输出特性交互实验</title>
+<style>
+  :root { color-scheme: light; color: #152c30; background: #f3f7f6; font: 16px/1.55 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1100px; margin: auto; padding: clamp(16px, 4vw, 44px); }
+  h1 { margin: 0 0 6px; font-size: clamp(1.65rem, 4vw, 2.4rem); line-height: 1.2; }
+  h2 { margin: 0; font-size: 1.15rem; }
+  p { margin: 0 0 18px; }
+  .intro, .detail { color: #365057; }
+  .experiment { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.7fr); gap: 16px; align-items: start; }
+  .panel { padding: clamp(14px, 2vw, 22px); border: 1px solid #cadbd8; border-radius: 12px; background: #fff; }
+  .controls { display: grid; gap: 16px; }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  output { font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; margin: 7px 0 0; accent-color: #00796b; }
+  .limits { display: flex; justify-content: space-between; color: #365057; font-size: .85rem; }
+  button { width: max-content; padding: .45rem .8rem; border: 1px solid #3c746d; border-radius: 6px; background: #eef8f6; color: #163833; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #087a71; outline-offset: 3px; }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 14px 0 0; }
+  dd { margin: 0; font-weight: 650; text-align: right; }
+  svg { width: 100%; height: auto; display: block; }
+  .graph { margin-top: 2px; }
+  .grid { stroke: #dce7e5; stroke-width: 1; }
+  .axis { stroke: #284447; stroke-width: 1.5; }
+  .tick { fill: #284447; font-size: 19px; }
+  .axis-label { fill: #152c30; font-size: 22px; font-weight: 640; }
+  #curve { fill: none; stroke: #087a71; stroke-width: 3.5; stroke-linecap: round; }
+  #boundary-line { stroke: #a15a21; stroke-width: 1.8; stroke-dasharray: 6 5; }
+  #operating-point { fill: #152c30; stroke: #fff; stroke-width: 2; }
+  .caption { margin-top: 5px; color: #365057; font-size: .94rem; }
+  .caption p { margin: 6px 0 0; }
+  .key { color: #12655d; font-weight: 680; }
+  details { margin-top: 16px; }
+  details p { margin: 8px 0 0; }
+  @media (max-width: 730px) { .experiment { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>NMOS 输出特性</h1>
+  <p class="intro">固定栅源电压，调高漏源电压，观察电流何时进入平台。再改变阈值，看平台高度和起点怎样移动。</p>
+  <div class="experiment">
+    <section class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">扫描条件</h2>
+      <form id="controls" class="controls">
+        <div>
+          <div class="control-head"><label for="vgs">栅源电压 V<sub>GS</sub></label><output id="vgs-value" for="vgs">2.5 V</output></div>
+          <input id="vgs" type="range" min="0" max="4" step="0.1" value="2.5">
+          <div class="limits"><span>0 V</span><span>4 V</span></div>
+        </div>
+        <div>
+          <div class="control-head"><label for="vds">漏源电压 V<sub>DS</sub></label><output id="vds-value" for="vds">0.5 V</output></div>
+          <input id="vds" type="range" min="0" max="6" step="0.1" value="0.5">
+          <div class="limits"><span>0 V</span><span>6 V</span></div>
+        </div>
+        <div>
+          <div class="control-head"><label for="vth">阈值电压 V<sub>TH</sub></label><output id="vth-value" for="vth">1.5 V</output></div>
+          <input id="vth" type="range" min="0.5" max="2" step="0.1" value="1.5">
+          <div class="limits"><span>0.5 V</span><span>2 V</span></div>
+        </div>
+        <button type="reset">恢复默认值</button>
+      </form>
+      <dl>
+        <dt>漏极电流</dt><dd id="current">0.750 mA</dd>
+        <dt>过驱动电压</dt><dd id="overdrive">1.0 V</dd>
+        <dt>饱和起点</dt><dd id="boundary-value">1.0 V</dd>
+        <dt>工作区</dt><dd id="region" aria-live="polite">线性区</dd>
+      </dl>
+    </section>
+    <section class="panel" aria-labelledby="graph-title">
+      <h2 id="graph-title">漏极电流随漏源电压变化</h2>
+      <svg class="graph" viewBox="0 0 640 365" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">解析计算的 NMOS 输出曲线</title>
+        <desc id="svg-desc">绿色为固定栅压下的输出曲线，深色圆点为工作点，棕色虚线为饱和起点。</desc>
+        <g id="grid"></g>
+        <line id="boundary-line" y1="39" y2="301"></line>
+        <path id="curve"></path>
+        <circle id="operating-point" r="6.5"></circle>
+        <text class="axis-label" x="333" y="352" text-anchor="middle">漏源电压 V<tspan baseline-shift="sub" font-size="14">DS</tspan> (V)</text>
+        <text class="axis-label" x="71" y="24">漏极电流 I<tspan baseline-shift="sub" font-size="14">D</tspan> (mA)</text>
+      </svg>
+      <div class="caption">
+        <p><span class="key">实线</span> 解析曲线　<strong>圆点</strong> 当前工作点　<strong>虚线</strong> 饱和起点</p>
+        <p id="interpretation">漏端附近仍有反型沟道。增大漏源电压会继续增加漏极电流。</p>
+      </div>
+    </section>
+  </div>
+  <noscript><p class="panel">启用浏览器 JavaScript 可操作交互。默认条件下的解析值为 0.750 mA，饱和起点为 1.0 V。</p></noscript>
+  <details class="panel detail">
+    <summary>模型、公式与适用条件</summary>
+    <p>栅源电压是栅端相对源端的电势差。阈值电压是教学模型中开始形成强反型沟道的参考值。过驱动电压 V<sub>OV</sub> = V<sub>GS</sub> − V<sub>TH</sub>。</p>
+    <p>增强型长沟道 NMOS，体端接源端，只考虑 V<sub>DS</sub> ≥ 0。令 k<sub>n</sub> = 2 mA/V²。V<sub>OV</sub> ≤ 0 时，I<sub>D</sub> = 0。V<sub>OV</sub> &gt; 0 时，线性区 I<sub>D</sub> = k<sub>n</sub>(V<sub>OV</sub>V<sub>DS</sub> − V<sub>DS</sub>²/2)，从 V<sub>DS</sub> = V<sub>OV</sub> 起使用 I<sub>D</sub> = k<sub>n</sub>V<sub>OV</sub>²/2。</p>
+    <p>曲线来自解析计算。忽略亚阈值电流、体效应、沟道长度调制和高场效应。</p>
+  </details>
+</main>
+<script>
+"use strict";
+
+const K_N_MILLIAMPS_PER_VOLT_SQUARED = 2;
+const MAX_DRAIN_VOLTAGE = 6;
+const graph = { left: 71, right: 618, top: 39, bottom: 301 };
+const ns = "http://www.w3.org/2000/svg";
+const get = (id) => document.getElementById(id);
+const controls = ["vgs", "vds", "vth"].map(get);
+
+function model(vgs, vds, vth) {
+  // Subtract the two 0.1 V controls as integers to avoid boundary roundoff.
+  const overdriveTenths = Math.round(vgs * 10) - Math.round(vth * 10);
+  const overdrive = overdriveTenths / 10;
+  if (overdriveTenths <= 0) {
+    return { overdrive, current: 0, state: "off" };
+  }
+
+  if (vds >= overdrive) {
+    return {
+      overdrive,
+      current: K_N_MILLIAMPS_PER_VOLT_SQUARED * overdrive ** 2 / 2,
+      state: vds === overdrive ? "boundary" : "saturation"
+    };
+  }
+  return {
+    overdrive,
+    current: K_N_MILLIAMPS_PER_VOLT_SQUARED * vds * (overdrive - vds / 2),
+    state: "linear"
+  };
+}
+
+const states = {
+  off: ["截止区", "栅源电压未超过阈值，这个模型给出零漏极电流。实际器件可能仍有很小的电流。"],
+  linear: ["线性区", "漏端附近仍有反型沟道。增大漏源电压会继续增加漏极电流。"],
+  boundary: ["饱和边界", "漏端的反型电荷趋近零，开始夹断。两段公式在这里给出同一电流。"],
+  saturation: ["饱和区", "漏端附近发生夹断，电流仍流过器件。理想模型下，继续增加漏源电压，电流保持在平台。"]
+};
+
+function svgElement(tag, attrs, text) {
+  const element = document.createElementNS(ns, tag);
+  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function render() {
+  const [vgs, vds, vth] = controls.map((control) => control.valueAsNumber);
+  const result = model(vgs, vds, vth);
+  for (const control of controls) get(control.id + "-value").textContent = control.valueAsNumber.toFixed(1) + " V";
+  get("current").textContent = result.current.toFixed(3) + " mA";
+  get("overdrive").textContent = result.overdrive.toFixed(1) + " V";
+  const hasBoundary = result.overdrive > 0;
+  get("boundary-value").textContent = hasBoundary ? result.overdrive.toFixed(1) + " V" : "无";
+  const [label, explanation] = states[result.state];
+  if (get("region").textContent !== label) get("region").textContent = label;
+  get("interpretation").textContent = explanation;
+
+  const maxCurrent = model(vgs, MAX_DRAIN_VOLTAGE, vth).current;
+  const tickStep = [0.05, 0.1, 0.25, 0.5, 1, 2, 4].find((step) => 4 * step >= maxCurrent);
+  const yStep = maxCurrent === 0 ? 0.25 : tickStep;
+  const x = (v) => graph.left + v / MAX_DRAIN_VOLTAGE * (graph.right - graph.left);
+  const y = (i) => graph.bottom - i / (4 * yStep) * (graph.bottom - graph.top);
+  const svgGrid = get("grid");
+  svgGrid.replaceChildren();
+
+  for (let tick = 0; tick <= 6; tick += 1) {
+    const px = x(tick);
+    svgGrid.append(
+      svgElement("line", { class: "grid", x1: px, x2: px, y1: graph.top, y2: graph.bottom }),
+      svgElement("text", { class: "tick", x: px, y: 326, "text-anchor": "middle" }, tick)
+    );
+  }
+  for (let tick = 0; tick <= 4; tick += 1) {
+    const current = yStep * tick;
+    const py = y(current);
+    svgGrid.append(
+      svgElement("line", { class: "grid", x1: graph.left, x2: graph.right, y1: py, y2: py }),
+      svgElement("text", { class: "tick", x: 61, y: py + 6, "text-anchor": "end" }, String(Number(current.toFixed(2))))
+    );
+  }
+  svgGrid.append(svgElement("path", { class: "axis", d: "M71 39V301H618", fill: "none" }));
+
+  const samples = Array.from({ length: 121 }, (_, index) => index * MAX_DRAIN_VOLTAGE / 120);
+  if (hasBoundary) samples.push(result.overdrive);
+  samples.sort((a, b) => a - b);
+  const path = samples.map((voltage, index) => {
+    const sample = model(vgs, voltage, vth);
+    return (index === 0 ? "M" : "L") + x(voltage).toFixed(2) + " " + y(sample.current).toFixed(2);
+  });
+  get("curve").setAttribute("d", path.join(" "));
+  const boundaryLine = get("boundary-line");
+  boundaryLine.style.display = hasBoundary ? "" : "none";
+  boundaryLine.setAttribute("x1", x(result.overdrive));
+  boundaryLine.setAttribute("x2", x(result.overdrive));
+  get("operating-point").setAttribute("cx", x(vds));
+  get("operating-point").setAttribute("cy", y(result.current));
+}
+
+get("controls").addEventListener("input", render);
+get("controls").addEventListener("reset", () => requestAnimationFrame(render));
+render();
+</script>
+</body>
+</html>

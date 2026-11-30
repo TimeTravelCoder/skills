@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="493" viewBox="0 0 1100 493" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+<title id="title">三种 CMOS 静态门的晶体管级图</title>
+<desc id="desc">三个独立电路。反相器一只上拉一只下拉，与非门上拉并联下拉串联，或非门上拉串联下拉并联。</desc>
+<rect width="1100" height="493" fill="#f1f7fa"/>
+<g transform="translate(0 0)">
+<rect x="9" y="9" width="348" height="444" rx="12" fill="#fff" stroke="#c4d6df"/>
+<text x="25" y="34" fill="#172a3a" font-size="18" text-anchor="start">反相器 · INV</text>
+<text x="22" y="59" fill="#a33149" font-size="13" text-anchor="start">VDD</text>
+<text x="22" y="378" fill="#1b5684" font-size="13" text-anchor="start">GND</text>
+<path d="M61 54H328" fill="none" stroke="#a33149" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 373H328" fill="none" stroke="#1b5684" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181 54V82 M181 138V267 M181 323V373 M181 206H314" fill="none" stroke="#172a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181 82V96H173 M181 138V124H173" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 93v7 m0 6v8 m0 6v7 M166 95v30" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 110H160" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 110H200" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116" y="114" fill="#a33149" font-size="13" text-anchor="end">A</text>
+<text x="203" y="114" fill="#a33149" font-size="11" text-anchor="start">B→VDD</text>
+<text x="188" y="90" fill="#a33149" font-size="11" text-anchor="start">S</text>
+<text x="188" y="136" fill="#a33149" font-size="11" text-anchor="start">D</text>
+<text x="202" y="95" fill="#a33149" font-size="12" text-anchor="start">MPI</text>
+<circle cx="163" cy="110" r="3" fill="#fff" stroke="#a33149" stroke-width="1.5"/>
+<path d="M191 110l-7 -3v6Z" fill="#a33149"/>
+<path d="M181 267V281H173 M181 323V309H173" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 278v7 m0 6v8 m0 6v7 M166 280v30" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 295H164" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 295H200" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116" y="299" fill="#1b5684" font-size="13" text-anchor="end">A</text>
+<text x="203" y="299" fill="#1b5684" font-size="11" text-anchor="start">B→GND</text>
+<text x="188" y="275" fill="#1b5684" font-size="11" text-anchor="start">D</text>
+<text x="188" y="321" fill="#1b5684" font-size="11" text-anchor="start">S</text>
+<text x="202" y="280" fill="#1b5684" font-size="12" text-anchor="start">MNI</text>
+<path d="M164 295h2" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 295l7 -3v6Z" fill="#1b5684"/>
+<circle cx="181" cy="206" r="3.6" fill="#172a3a"/>
+<text x="324" y="211" fill="#116e53" font-size="15" text-anchor="start">Y</text>
+<text x="22" y="410" fill="#172a3a" font-size="13" text-anchor="start">上拉与下拉各一只管，栅极都接 A</text>
+<text x="22" y="431" fill="#172a3a" font-size="13" text-anchor="start">A=0 时上拉导通，A=1 时下拉导通</text>
+</g>
+<g transform="translate(367 0)">
+<rect x="9" y="9" width="348" height="444" rx="12" fill="#fff" stroke="#c4d6df"/>
+<text x="25" y="34" fill="#172a3a" font-size="18" text-anchor="start">两输入与非 · NAND</text>
+<text x="22" y="59" fill="#a33149" font-size="13" text-anchor="start">VDD</text>
+<text x="22" y="378" fill="#1b5684" font-size="13" text-anchor="start">GND</text>
+<path d="M61 54H328" fill="none" stroke="#a33149" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 373H328" fill="none" stroke="#1b5684" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 54V82 M258 54V82 M113 138V206H314 M258 138V206 M180 206V227 M180 283V295 M180 351V373" fill="none" stroke="#172a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 82V96H105 M113 138V124H105" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 93v7 m0 6v8 m0 6v7 M98 95v30" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 110H92" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 110H132" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="114" fill="#a33149" font-size="13" text-anchor="end">A</text>
+<text x="135" y="114" fill="#a33149" font-size="11" text-anchor="start">B→VDD</text>
+<text x="120" y="90" fill="#a33149" font-size="11" text-anchor="start">S</text>
+<text x="120" y="136" fill="#a33149" font-size="11" text-anchor="start">D</text>
+<text x="134" y="95" fill="#a33149" font-size="12" text-anchor="start">MPA</text>
+<circle cx="95" cy="110" r="3" fill="#fff" stroke="#a33149" stroke-width="1.5"/>
+<path d="M123 110l-7 -3v6Z" fill="#a33149"/>
+<path d="M258 82V96H250 M258 138V124H250" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 93v7 m0 6v8 m0 6v7 M243 95v30" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M197 110H237" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 110H277" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193" y="114" fill="#a33149" font-size="13" text-anchor="end">B</text>
+<text x="280" y="114" fill="#a33149" font-size="11" text-anchor="start">B→VDD</text>
+<text x="265" y="90" fill="#a33149" font-size="11" text-anchor="start">S</text>
+<text x="265" y="136" fill="#a33149" font-size="11" text-anchor="start">D</text>
+<text x="279" y="95" fill="#a33149" font-size="12" text-anchor="start">MPB</text>
+<circle cx="240" cy="110" r="3" fill="#fff" stroke="#a33149" stroke-width="1.5"/>
+<path d="M268 110l-7 -3v6Z" fill="#a33149"/>
+<path d="M180 227V241H172 M180 283V269H172" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 238v7 m0 6v8 m0 6v7 M165 240v30" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 255H163" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 255H199" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="259" fill="#1b5684" font-size="13" text-anchor="end">A</text>
+<text x="202" y="259" fill="#1b5684" font-size="11" text-anchor="start">B→GND</text>
+<text x="187" y="235" fill="#1b5684" font-size="11" text-anchor="start">D</text>
+<text x="187" y="281" fill="#1b5684" font-size="11" text-anchor="start">S</text>
+<text x="201" y="240" fill="#1b5684" font-size="12" text-anchor="start">MNA</text>
+<path d="M163 255h2" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 255l7 -3v6Z" fill="#1b5684"/>
+<path d="M180 295V309H172 M180 351V337H172" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 306v7 m0 6v8 m0 6v7 M165 308v30" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 323H163" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 323H199" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="327" fill="#1b5684" font-size="13" text-anchor="end">B</text>
+<text x="202" y="327" fill="#1b5684" font-size="11" text-anchor="start">B→GND</text>
+<text x="187" y="303" fill="#1b5684" font-size="11" text-anchor="start">D</text>
+<text x="187" y="349" fill="#1b5684" font-size="11" text-anchor="start">S</text>
+<text x="201" y="308" fill="#1b5684" font-size="12" text-anchor="start">MNB</text>
+<path d="M163 323h2" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 323l7 -3v6Z" fill="#1b5684"/>
+<circle cx="113" cy="54" r="3.6" fill="#172a3a"/>
+<circle cx="258" cy="54" r="3.6" fill="#172a3a"/>
+<circle cx="180" cy="206" r="3.6" fill="#172a3a"/>
+<circle cx="258" cy="206" r="3.6" fill="#172a3a"/>
+<circle cx="180" cy="373" r="3.6" fill="#172a3a"/>
+<text x="324" y="211" fill="#116e53" font-size="15" text-anchor="start">Y</text>
+<text x="22" y="410" fill="#172a3a" font-size="13" text-anchor="start">上拉 PMOS 并联，下拉 NMOS 串联</text>
+<text x="22" y="431" fill="#172a3a" font-size="13" text-anchor="start">A=B=1 时有 Y 到 GND 的通路</text>
+</g>
+<g transform="translate(734 0)">
+<rect x="9" y="9" width="348" height="444" rx="12" fill="#fff" stroke="#c4d6df"/>
+<text x="25" y="34" fill="#172a3a" font-size="18" text-anchor="start">两输入或非 · NOR</text>
+<text x="22" y="59" fill="#a33149" font-size="13" text-anchor="start">VDD</text>
+<text x="22" y="378" fill="#1b5684" font-size="13" text-anchor="start">GND</text>
+<path d="M61 54H328" fill="none" stroke="#a33149" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 373H328" fill="none" stroke="#1b5684" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 54V62 M180 118V122 M180 178V206 M113 267V206H314 M258 206V267 M113 323V373 M258 323V373" fill="none" stroke="#172a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 62V76H172 M180 118V104H172" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 73v7 m0 6v8 m0 6v7 M165 75v30" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 90H159" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 90H199" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="94" fill="#a33149" font-size="13" text-anchor="end">A</text>
+<text x="202" y="94" fill="#a33149" font-size="11" text-anchor="start">B→VDD</text>
+<text x="187" y="70" fill="#a33149" font-size="11" text-anchor="start">S</text>
+<text x="187" y="116" fill="#a33149" font-size="11" text-anchor="start">D</text>
+<text x="201" y="75" fill="#a33149" font-size="12" text-anchor="start">MPRA</text>
+<circle cx="162" cy="90" r="3" fill="#fff" stroke="#a33149" stroke-width="1.5"/>
+<path d="M190 90l-7 -3v6Z" fill="#a33149"/>
+<path d="M180 122V136H172 M180 178V164H172" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 133v7 m0 6v8 m0 6v7 M165 135v30" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 150H159" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 150H199" fill="none" stroke="#a33149" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="154" fill="#a33149" font-size="13" text-anchor="end">B</text>
+<text x="202" y="154" fill="#a33149" font-size="11" text-anchor="start">B→VDD</text>
+<text x="187" y="130" fill="#a33149" font-size="11" text-anchor="start">S</text>
+<text x="187" y="176" fill="#a33149" font-size="11" text-anchor="start">D</text>
+<text x="201" y="135" fill="#a33149" font-size="12" text-anchor="start">MPRB</text>
+<circle cx="162" cy="150" r="3" fill="#fff" stroke="#a33149" stroke-width="1.5"/>
+<path d="M190 150l-7 -3v6Z" fill="#a33149"/>
+<path d="M113 267V281H105 M113 323V309H105" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 278v7 m0 6v8 m0 6v7 M98 280v30" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 295H96" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 295H132" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="299" fill="#1b5684" font-size="13" text-anchor="end">A</text>
+<text x="135" y="299" fill="#1b5684" font-size="11" text-anchor="start">B→GND</text>
+<text x="120" y="275" fill="#1b5684" font-size="11" text-anchor="start">D</text>
+<text x="120" y="321" fill="#1b5684" font-size="11" text-anchor="start">S</text>
+<text x="134" y="280" fill="#1b5684" font-size="12" text-anchor="start">MNRA</text>
+<path d="M96 295h2" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 295l7 -3v6Z" fill="#1b5684"/>
+<path d="M258 267V281H250 M258 323V309H250" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 278v7 m0 6v8 m0 6v7 M243 280v30" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M197 295H241" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 295H277" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193" y="299" fill="#1b5684" font-size="13" text-anchor="end">B</text>
+<text x="280" y="299" fill="#1b5684" font-size="11" text-anchor="start">B→GND</text>
+<text x="265" y="275" fill="#1b5684" font-size="11" text-anchor="start">D</text>
+<text x="265" y="321" fill="#1b5684" font-size="11" text-anchor="start">S</text>
+<text x="279" y="280" fill="#1b5684" font-size="12" text-anchor="start">MNRB</text>
+<path d="M241 295h2" fill="none" stroke="#1b5684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 295l7 -3v6Z" fill="#1b5684"/>
+<circle cx="180" cy="54" r="3.6" fill="#172a3a"/>
+<circle cx="180" cy="206" r="3.6" fill="#172a3a"/>
+<circle cx="258" cy="206" r="3.6" fill="#172a3a"/>
+<circle cx="113" cy="373" r="3.6" fill="#172a3a"/>
+<circle cx="258" cy="373" r="3.6" fill="#172a3a"/>
+<text x="324" y="211" fill="#116e53" font-size="15" text-anchor="start">Y</text>
+<text x="22" y="410" fill="#172a3a" font-size="13" text-anchor="start">上拉 PMOS 串联，下拉 NMOS 并联</text>
+<text x="22" y="431" fill="#172a3a" font-size="13" text-anchor="start">A=B=0 时有 VDD 到 Y 的通路</text>
+</g>
+<text x="20" y="479" fill="#172a3a" font-size="14" text-anchor="start">同名端同网。A、B 为输入名，器件旁的 B→ 表示体端。S 为源极，D 为漏极，输入接栅极。实心点表示分支连接。</text>
+</svg>

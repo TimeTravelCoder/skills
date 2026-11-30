@@ -1,0 +1,12 @@
+* Educational CMOS inverter DC transfer, 3.3 V.
+VSUP VDD 0 3.3
+VIN A 0 0
+MP Y A VDD VDD PDEV L=1u W=20u
+MN Y A 0 0 NDEV L=1u W=10u
+.model NDEV NMOS (LEVEL=1 VTO=0.6 KP=120u LAMBDA=0.03)
+.model PDEV PMOS (LEVEL=1 VTO=-0.6 KP=60u LAMBDA=0.03)
+.dc VIN 0 3.3 0.01
+.meas dc y_at_low FIND V(Y) AT=0
+.meas dc y_at_mid FIND V(Y) AT=1.65
+.meas dc y_at_high FIND V(Y) AT=3.29
+.end

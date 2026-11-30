@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="340" viewBox="0 0 850 340" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+<title id="title">D 触发器示意时序</title>
+<desc id="desc">时钟在 10、20 ns 上升。D 在 7、15 ns 变动。Q 在 12、22 ns 变化。</desc>
+<rect width="850" height="340" rx="12" fill="#f5f8fb"/>
+<text x="20" y="32" fill="#172a3a" font-size="21" text-anchor="start">D 触发器 · 上升沿采样与时钟到输出延迟</text>
+<rect x="333" y="78" width="60" height="182" fill="#d6ece4"/>
+<rect x="393" y="78" width="30" height="182" fill="#ffdfca"/>
+<text x="363" y="68" fill="#116e53" font-size="13" text-anchor="middle">建立 2 ns</text>
+<text x="441" y="68" fill="#a33149" font-size="13" text-anchor="middle">保持 1 ns</text>
+<path d="M93 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93" y="290" fill="#172a3a" font-size="13" text-anchor="middle">0</text>
+<path d="M243 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="243" y="290" fill="#172a3a" font-size="13" text-anchor="middle">5</text>
+<path d="M303 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="303" y="290" fill="#172a3a" font-size="13" text-anchor="middle">7</text>
+<path d="M333 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="333" y="290" fill="#172a3a" font-size="13" text-anchor="middle">8</text>
+<path d="M393 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="393" y="290" fill="#172a3a" font-size="13" text-anchor="middle">10</text>
+<path d="M423 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="290" fill="#172a3a" font-size="13" text-anchor="middle">11</text>
+<path d="M453 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="453" y="290" fill="#172a3a" font-size="13" text-anchor="middle">12</text>
+<path d="M543 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="543" y="290" fill="#172a3a" font-size="13" text-anchor="middle">15</text>
+<path d="M693 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="693" y="290" fill="#172a3a" font-size="13" text-anchor="middle">20</text>
+<path d="M753 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="753" y="290" fill="#172a3a" font-size="13" text-anchor="middle">22</text>
+<path d="M813 78V270" fill="none" stroke="#ced9e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="813" y="290" fill="#172a3a" font-size="13" text-anchor="middle">24</text>
+<path d="M393 77V263" fill="none" stroke="#116e53" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="120" fill="#172a3a" font-size="13" text-anchor="start">时钟</text>
+<text x="20" y="180" fill="#172a3a" font-size="13" text-anchor="start">D</text>
+<text x="20" y="240" fill="#172a3a" font-size="13" text-anchor="start">Q</text>
+<path d="M93 130 H393 V104 H543 V130 H693 V104 H813" fill="none" stroke="#1b5684" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93 190 H303 V164 H543 V190 H813" fill="none" stroke="#1b5684" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93 250 H453 V224 H753 V250 H813" fill="none" stroke="#1b5684" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93 269H813" fill="none" stroke="#879cab" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="808" y="313" fill="#172a3a" font-size="13" text-anchor="start">ns</text>
+<text x="427" y="266" fill="#1b5684" font-size="13" text-anchor="start">采样后 2 ns</text>
+<text x="20" y="320" fill="#172a3a" font-size="13" text-anchor="start">有限延迟的示意模型，初始 Q=0。绿色竖线标出 10 ns 采样沿。</text>
+</svg>

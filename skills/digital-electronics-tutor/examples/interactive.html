@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字电路交互实验</title>
+<style>
+:root { color-scheme: light; color: #182626; background: #f1f5f3; font: 17px/1.55 system-ui, sans-serif; }
+body { max-width: 64rem; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; margin: auto; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.7rem); margin: .5rem 0 .25rem; }
+h2 { margin: 0; font-size: 1.25rem; }
+p { margin: .5rem 0 .9rem; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr)); gap: 1rem; }
+section { padding: 1.25rem; border: 1px solid #c9dad2; background: white; border-radius: 12px; min-width: 0; }
+section:last-child { grid-column: 1 / -1; }
+fieldset { border: 0; margin: .6rem 0; padding: 0; }
+legend { font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+label { display: inline-flex; align-items: center; gap: .35rem; }
+button, select { font: inherit; color: inherit; padding: .3em .65em; border-radius: .4em; border: 1px solid #58746b; background: #f4f9f6; }
+button { cursor: pointer; }
+button:hover { background: #dceee4; }
+:focus-visible { outline: 3px solid #087d82; outline-offset: 3px; }
+input { accent-color: #00655b; }
+output { display: block; margin: .6rem 0; font-weight: 650; color: #00594d; }
+table { width: 100%; border-collapse: collapse; text-align: center; }
+td, th { padding: .15rem; border-bottom: 1px solid #d8e3dd; }
+tr[aria-current="true"] { background: #dcf3e9; box-shadow: inset 3px 0 #00655b; font-weight: 650; }
+svg { max-width: 100%; height: auto; display: block; }
+svg text { fill: #182626; font: 13px system-ui, sans-serif; }
+.slider { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(5rem, 3fr) 5rem; margin: .35rem 0; }
+.slider span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+</style>
+</head>
+<body>
+<header>
+<h1>数字电路交互实验</h1>
+<p>切换输入和时钟，观察逻辑关系。按开关、按时间步进及按纳秒计算的模型各有自己的条件。</p>
+</header>
+<noscript>请启用 JavaScript，可离线运行全部实验。</noscript>
+<main>
+<section>
+<h2>CMOS 反相器</h2>
+<p>互补金属–氧化物–半导体（CMOS）用两种受电压控制的管。PMOS 在 A 为 0 时接通正电源，NMOS 在 A 为 1 时接通地。图中的开关用来示意导电通路。</p>
+<label><input id="inv-a" type="checkbox"> A 为 1</label>
+<output id="inv-result" aria-live="polite"></output>
+<svg id="inv-paths" viewBox="0 0 300 180" width="300" height="180" role="img" aria-label="反相器的理想导电通路">
+    <g stroke="#8caba2" stroke-width="2" fill="none">
+        <path d="M91 17H179 M135 17V40 M135 67V91H214 M135 91V116 M135 143V163 M119 163H151 M124 169H146 M130 175H140"/>
+        <circle cx="135" cy="91" r="3" fill="#182626"/>
+        <path d="M135 40V67" id="p-switch"/>
+        <path d="M135 116V143" id="n-switch"/>
+    </g>
+    <text x="185" y="21">电源 3.3 V</text>
+    <text x="73" y="56">PMOS</text>
+    <text x="73" y="133">NMOS</text>
+    <text x="224" y="96">输出 Y</text>
+    <text x="160" y="175">地 0 V</text>
+</svg>
+</section>
+
+<section>
+<h2>两输入逻辑门</h2>
+<p>真值表逐行枚举输入。与（AND）要求两个 1，或（OR）要求至少一个 1，异或（XOR）要求两位不同。NAND、NOR、XNOR 对相应结果取反。</p>
+<div class="controls">
+<label for="gate">选择逻辑门</label>
+<select id="gate"><option>AND</option><option>OR</option><option>XOR</option><option>NAND</option><option>NOR</option><option>XNOR</option></select>
+<label><input id="gate-a" type="checkbox"> A 为 1</label>
+<label><input id="gate-b" type="checkbox"> B 为 1</label>
+</div>
+<svg id="gate-symbol" viewBox="0 0 225 65" width="225" height="65" role="img" aria-label="所选逻辑门的符号"></svg>
+<output id="gate-result" aria-live="polite"></output>
+<table aria-label="所选逻辑门的真值表"><thead><tr><th>A</th><th>B</th><th>Y</th></tr></thead><tbody id="gate-rows"></tbody></table>
+</section>
+
+<section>
+<h2>一位全加器</h2>
+<p>先把两个当前位与低位进位相加。结果用两位表示，高位是进位，低位是和。</p>
+<div class="controls">
+<label><input id="add-a" type="checkbox"> A 为 1</label>
+<label><input id="add-b" type="checkbox"> B 为 1</label>
+<label><input id="add-c" type="checkbox"> 低位进位为 1</label>
+</div>
+<output id="add-result" aria-live="polite"></output>
+</section>
+
+<section>
+<h2>上升沿 D 触发器</h2>
+<p>D 是数据输入，Q 是存储的值。时钟由低到高时采样 D，其他操作保持 Q。初始 Q=0，横轴为操作次数。</p>
+<div class="controls">
+<label><input id="dff-d" type="checkbox"> D 为 1</label>
+<button id="step-clock" type="button">翻转时钟</button>
+<button id="reset-demo" type="button">重新实验</button>
+</div>
+<output id="dff-result" aria-live="polite"></output>
+<svg id="dff-trace" viewBox="0 0 435 135" width="435" height="135" role="img" aria-label="D、时钟与 Q 的理想历史轨迹"></svg>
+</section>
+
+<section>
+<h2>同步路径建立时间</h2>
+<p>建立时间是采样沿前数据需要稳定的最短时间。发射沿之后，数据先经触发器输出再经逻辑路径。这里假设同源时钟、零偏斜、零额外不确定性。保持时间需另用最小延迟计算。</p>
+<div id="sliders"></div>
+<output id="setup-result" aria-live="polite"></output>
+</section>
+</main>
+<script>
+"use strict";
+
+const gateFunctions = {
+    AND: (a, b) => a & b, OR: (a, b) => a | b, XOR: (a, b) => a ^ b,
+    NAND: (a, b) => 1 - (a & b), NOR: (a, b) => 1 - (a | b), XNOR: (a, b) => 1 - (a ^ b)
+};
+const gateExpressions = {AND: "A · B", OR: "A + B", XOR: "A ⊕ B",
+    NAND: "¬(A · B)", NOR: "¬(A + B)", XNOR: "¬(A ⊕ B)"};
+const vectors = [[0, 0], [0, 1], [1, 0], [1, 1]];
+const inverter = a => 1 - a;
+function addBits(a, b, cin) {
+    const propagate = a ^ b;
+    return {sum: propagate ^ cin, carry: (a & b) | (propagate & cin)};
+}
+function stepDff(previous, d, clk) {
+    return {d, clk, q: !previous.clk && clk ? d : previous.q};
+}
+function setupCheck(period, cq, logicDelay, setup) {
+    const minimum = cq + logicDelay + setup;
+    return {minimum, slack: period - minimum, frequency: 1000 / minimum};
+}
+
+const el = id => document.getElementById(id);
+const bit = id => Number(el(id).checked);
+function renderInverter() {
+    const a = bit("inv-a");
+    for (const [id, on, top] of [["p-switch", !a, 40], ["n-switch", a, 116]]) {
+        const part = el(id);
+        part.setAttribute("stroke", on ? "#00655b" : "#8caba2");
+        part.setAttribute("stroke-width", on ? 4 : 2);
+        part.setAttribute("d", on ? `M135 ${top}V${top + 27}` : `M135 ${top}l12 20`);
+    }
+    el("inv-result").textContent = a
+        ? "PMOS 截止，NMOS 导通。Y = 0，约 0 V。"
+        : "PMOS 导通，NMOS 截止。Y = 1，约 3.3 V。";
+}
+function renderGate() {
+    const g = el("gate").value;
+    const a = bit("gate-a");
+    const b = bit("gate-b");
+    const fn = gateFunctions[g];
+    el("gate-result").textContent = `Y = ${gateExpressions[g]} = ${fn(a, b)}（+ 为或，⊕ 为异或）`;
+    el("gate-rows").innerHTML = vectors.map(([i, j]) =>
+        `<tr aria-current="${i === a && j === b}"><td>${i}</td><td>${j}</td><td>${fn(i, j)}</td></tr>`
+    ).join("");
+    const andShape = g === "AND" || g === "NAND";
+    const xorShape = g === "XOR" || g === "XNOR";
+    const inverted = g.startsWith("N") || g === "XNOR";
+    const body = andShape ? "M75 11H104A21 21 0 0 1 104 53H75Z" :
+        "M65 11Q108 11 125 32Q108 53 65 53Q82 32 65 11Z";
+    const inputEnd = andShape ? 75 : (xorShape ? 62 : 72);
+    const outputStart = inverted ? 137 : 125;
+    el("gate-symbol").innerHTML =
+        `<g stroke="#08766c" stroke-width="2" fill="none">
+        <path d="${body} M45 22H${inputEnd} M45 42H${inputEnd} M${outputStart} 32H174"/>
+        ${xorShape ? '<path d="M55 11Q72 32 55 53"/>' : ""}
+        ${inverted ? '<circle cx="131" cy="32" r="6"/>' : ""}</g>
+        <text x="28" y="25">A</text><text x="28" y="46">B</text><text x="184" y="36">Y</text>`;
+}
+function renderAdder() {
+    const a = bit("add-a"), b = bit("add-b"), c = bit("add-c");
+    const {sum, carry} = addBits(a, b, c);
+    el("add-result").textContent = `${a} + ${b} + ${c} = ${a + b + c}，二进制 ${carry}${sum}。和 ${sum}，进位 ${carry}。`;
+}
+
+let history = [{d: 0, clk: 0, q: 0}];
+let operation = 0;
+function renderDff() {
+    const now = history[history.length - 1];
+    el("step-clock").textContent = now.clk ? "时钟置低 ↓" : "时钟置高 ↑";
+    el("dff-result").textContent = `操作 ${operation} · D=${now.d} · 时钟=${now.clk} · Q=${now.q}`;
+    const traces = ["d", "clk", "q"].map((key, index) => {
+        const base = 38 + 30 * index;
+        let path = `M60 ${base - 15 * history[0][key]}`;
+        history.forEach((state, i) => {
+            if (i) path += ` H${60 + 29 * i} V${base - 15 * state[key]}`;
+        });
+        path += ` H${60 + 29 * (history.length - 1) + 18}`;
+        return `<text x="8" y="${base - 4}">${["D", "时钟", "Q"][index]}</text><path stroke-width="2" stroke="#00655b" fill="none" d="${path}"/>`;
+    });
+    const labels = history.map((_, i) => `<text x="${60 + 29 * i}" y="130" text-anchor="middle">${operation - history.length + 1 + i}</text>`);
+    el("dff-trace").innerHTML = traces.join("") + labels.join("");
+}
+function advanceDff(clk) {
+    history = [...history, stepDff(history[history.length - 1], bit("dff-d"), clk)].slice(-12);
+    operation++;
+    renderDff();
+}
+const sliderSpecs = [
+    ["period", "时钟周期", 2, 20, 8],
+    ["cq", "时钟到输出最大延迟", .5, 4, 2],
+    ["logic", "逻辑路径最大延迟", 1, 12, 5],
+    ["setup", "建立时间", .5, 3, 1]
+];
+function renderSetup() {
+    const values = sliderSpecs.map(([id]) => Number(el(id).value));
+    sliderSpecs.forEach(([id], index) => { el(id + "-value").textContent = values[index].toFixed(1) + " ns"; });
+    const result = setupCheck(...values);
+    el("setup-result").textContent = `最小周期 ${result.minimum.toFixed(1)} ns · 频率上限 ${result.frequency.toFixed(1)} MHz · 建立裕量 ${result.slack.toFixed(1)} ns（${result.slack >= 0 ? "满足" : "违例"}）`;
+}
+
+function init() {
+    el("inv-a").addEventListener("change", renderInverter);
+    ["gate", "gate-a", "gate-b"].forEach(id => el(id).addEventListener("change", renderGate));
+    ["add-a", "add-b", "add-c"].forEach(id => el(id).addEventListener("change", renderAdder));
+    el("dff-d").addEventListener("change", () => advanceDff(history[history.length - 1].clk));
+    el("step-clock").addEventListener("click", () => advanceDff(1 - history[history.length - 1].clk));
+    el("reset-demo").addEventListener("click", () => {
+        el("dff-d").checked = false;
+        history = [{d: 0, clk: 0, q: 0}];
+        operation = 0;
+        renderDff();
+    });
+    el("sliders").innerHTML = sliderSpecs.map(([id, label, min, max, value]) =>
+        `<label class="slider"><span>${label}</span><input id="${id}" type="range" min="${min}" max="${max}" step=".5" value="${value}"><span aria-hidden="true" id="${id}-value"></span></label>`
+    ).join("");
+    sliderSpecs.forEach(([id]) => el(id).addEventListener("input", renderSetup));
+    renderInverter();
+    renderGate();
+    renderAdder();
+    renderDff();
+    renderSetup();
+}
+if (typeof document !== "undefined") init();
+// Expose pure functions to the offline JavaScript test harness.
+if (typeof module !== "undefined") module.exports = {gateFunctions, inverter, addBits, stepDff, setupCheck};
+</script>
+</body>
+</html>

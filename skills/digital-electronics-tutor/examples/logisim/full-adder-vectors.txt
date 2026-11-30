@@ -1,0 +1,10 @@
+# A B Cin inputs, S Cout outputs. Sum tested independently as 2*Cout + S.
+A B Cin S Cout
+0 0 0 0 0
+0 0 1 1 0
+0 1 0 1 0
+0 1 1 0 1
+1 0 0 1 0
+1 0 1 0 1
+1 1 0 0 1
+1 1 1 1 1

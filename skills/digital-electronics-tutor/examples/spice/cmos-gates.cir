@@ -1,0 +1,36 @@
+* CMOS inverter, NAND and NOR. Educational Level 1 devices at 3.3 V.
+VSUP VDD 0 3.3
+VA A 0 PULSE(0 3.3 40n 0.5n 0.5n 40n 100n)
+VB B 0 PULSE(0 3.3 20n 0.5n 0.5n 40n 100n)
+.model NDEV NMOS (LEVEL=1 VTO=0.6 KP=120u LAMBDA=0.03)
+.model PDEV PMOS (LEVEL=1 VTO=-0.6 KP=60u LAMBDA=0.03)
+* MOS pin order D G S Bulk
+MPI YINV A VDD VDD PDEV L=1u W=20u
+MNI YINV A 0 0 NDEV L=1u W=10u
+MPA YNAND A VDD VDD PDEV L=1u W=20u
+MPB YNAND B VDD VDD PDEV L=1u W=20u
+MNA YNAND A NINT 0 NDEV L=1u W=10u
+MNB NINT B 0 0 NDEV L=1u W=10u
+MPRA PINT A VDD VDD PDEV L=1u W=20u
+MPRB YNOR B PINT VDD PDEV L=1u W=20u
+MNRA YNOR A 0 0 NDEV L=1u W=10u
+MNRB YNOR B 0 0 NDEV L=1u W=10u
+CINV YINV 0 2p
+CNAND YNAND 0 2p
+CNOR YNOR 0 2p
+.tran 50p 100n 0 50p
+.meas tran inv00 FIND V(YINV) AT=10n
+.meas tran inv01 FIND V(YINV) AT=30n
+.meas tran inv11 FIND V(YINV) AT=50n
+.meas tran inv10 FIND V(YINV) AT=70n
+.meas tran nand00 FIND V(YNAND) AT=10n
+.meas tran nand01 FIND V(YNAND) AT=30n
+.meas tran nand11 FIND V(YNAND) AT=50n
+.meas tran nand10 FIND V(YNAND) AT=70n
+.meas tran nor00 FIND V(YNOR) AT=10n
+.meas tran nor01 FIND V(YNOR) AT=30n
+.meas tran nor11 FIND V(YNOR) AT=50n
+.meas tran nor10 FIND V(YNOR) AT=70n
+.meas tran inv_tphl TRIG V(A) VAL=1.65 RISE=1 TARG V(YINV) VAL=1.65 FALL=1
+.meas tran inv_tplh TRIG V(A) VAL=1.65 FALL=1 TARG V(YINV) VAL=1.65 RISE=1
+.end

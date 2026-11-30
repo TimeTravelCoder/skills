@@ -10,6 +10,12 @@
 
 ## 安装电子工程全科导师
 
+### 让 AI 帮你安装
+
+把下面这段话复制到你正在使用的 AI 助手里。
+
+> 请从 https://github.com/TimeTravelCoder/skills 安装「电子工程全科导师」（`electronic-engineering-tutor`）。先识别你当前的客户端和工作区，再按仓库 README 中对应平台的方式执行。能按项目安装时，装到当前项目。请安装 `skills/electronic-engineering-tutor/` 这一个完整目录，保留 `SKILL.md`、参考资料和实验文件。完成后，检查技能列表或加载结果，告诉我安装位置和调用方式。如果客户端需要我手动上传，先帮我生成适用的 ZIP，再告诉我具体上传入口。
+
 ### Codex、Claude Code、Cursor、Antigravity、Copilot 等代理
 
 在你要使用技能的项目目录里运行以下命令。需要支持 `gh skill` 的 GitHub CLI。下面以 Codex 为例。
